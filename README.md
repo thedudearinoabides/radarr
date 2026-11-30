@@ -13,8 +13,9 @@ bugs upstream, and problems with this image here.
 - Alpine Linux (latest stable, pinned by digest) with pending security
   updates applied at build time.
 - Only the runtime libraries Radarr's self-contained .NET build needs:
-  `libstdc++`, `libgcc`, `icu-libs` with full ICU data (globalization works
-  for every language), `sqlite-libs`, `ca-certificates` and `tzdata`.
+  `libstdc++`, `libgcc`, OpenSSL, zlib, `icu-libs` with full ICU data (globalization works
+  for every language), `sqlite-libs`, `ca-certificates` and `tzdata`. The
+  package manager is removed after install.
 - Radarr's official `linux-musl-core` release in `/app/radarr`, owned by root
   and not writable by the app. The built-in updater is removed and Radarr is
   told updates come from Docker (`package_info`, `UpdateMethod=docker`), since

@@ -42,8 +42,8 @@ ARG RADARR_VERSION
 ARG APK_REFRESH=manual
 
 # Runtime libraries for the self-contained .NET build of Radarr: the C++
-# runtime, ICU (full data, so globalization works for every language),
-# SQLite, CA certificates and time zones. Versions float within the major
+# runtime, OpenSSL, zlib, ICU (full data, so globalization works for every
+# language), SQLite, CA certificates and time zones. Versions float within the major
 # release of this Alpine branch (~) so security fixes are picked up; the CA
 # and time zone data only ever move forward (>=). Exact versions are in the
 # SBOM attached to every image. Once the packages are in, the package
@@ -58,8 +58,10 @@ RUN set -eu; \
       icu-data-full~78 \
       icu-libs~78 \
       libgcc~15 \
+      libssl3~3 \
       libstdc++~15 \
       sqlite-libs~3 \
+      zlib~1 \
       "tzdata>=2026f"; \
     echo 'radarr:x:65532:65532:radarr:/config:/sbin/nologin' >> /etc/passwd; \
     echo 'radarr:x:65532:' >> /etc/group; \
