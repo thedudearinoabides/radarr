@@ -1,0 +1,8 @@
+# Radarr's own files inside the image: the self-contained .NET runtime and
+# NuGet libraries bundled in the upstream release. Vulnerabilities in these
+# are fixed only by a new Radarr release, so the scan gate skips them. They
+# are still scanned and reported (run summary, Security tab, artifacts and
+# the signed vuln attestation).
+# One Trivy --skip-dirs pattern per line.
+/app/radarr
+/app/radarr/**
