@@ -65,7 +65,12 @@ setuid="$(x 'find / -xdev -perm /6000 -type f 2>/dev/null')"
 setuid_count="$(printf '%s' "$setuid" | grep -c . || true)"
 size="$(docker image inspect -f '{{.Size}}' "$image")"
 id_line="$(x 'id')"
-writable="$(x 'for d in / /app /app/radarr /app/radarr/bin /etc /usr /var /config /tmp; do if touch "$d/.w" 2>/dev/null; then rm -f "$d/.w"; echo "$d writable"; else echo "$d read-only"; fi; done')"
+writable="$(docker exec -i "$name" sh 2>/dev/null <<'PROBE' || true
+for d in / /app /app/radarr /app/radarr/bin /etc /usr /var /config /tmp; do
+  if touch "$d/.w" 2>/dev/null; then rm -f "$d/.w"; echo "$d writable"; else echo "$d read-only"; fi
+done
+PROBE
+)"
 
 {
   echo "### Runtime report (${arch})"
@@ -87,7 +92,7 @@ writable="$(x 'for d in / /app /app/radarr /app/radarr/bin /etc /usr /var /confi
   x "awk -F: '\$7 !~ /(nologin|false)\$/ {print \$1\":\"\$7}' /etc/passwd"
   echo '```'; echo "</details>"
   echo "<details><summary>Alpine packages</summary>"; echo; echo '```'
-  x "apk info -v 2>/dev/null | sort"
+  x "awk -F: '/^P:/ {p=\$2} /^V:/ {print p\"-\"\$2}' /lib/apk/db/installed | sort"
   echo '```'; echo "</details>"
   echo "<details><summary>Disk use</summary>"; echo; echo '```'
   x "du -sh /app/radarr /usr /lib /etc 2>/dev/null"

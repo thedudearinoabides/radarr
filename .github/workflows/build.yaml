@@ -188,7 +188,7 @@ jobs:
           platforms: linux/${{ matrix.arch }}
           build-args: |
             RADARR_VERSION=${{ needs.resolve.outputs.version }}
-            RADARR_URL=${{ matrix.arch == 'amd64' && needs.resolve.outputs.url_amd64 || needs.resolve.outputs.url_arm64 }}
+            RADARR_ARCH=${{ matrix.arch == 'amd64' && 'x64' || 'arm64' }}
             RADARR_SHA256=${{ matrix.arch == 'amd64' && needs.resolve.outputs.sha256_amd64 || needs.resolve.outputs.sha256_arm64 }}
             APK_REFRESH=${{ github.run_id }}
           labels: |
@@ -317,7 +317,7 @@ jobs:
           platforms: linux/${{ matrix.arch }}
           build-args: |
             RADARR_VERSION=${{ needs.resolve.outputs.version }}
-            RADARR_URL=${{ matrix.arch == 'amd64' && needs.resolve.outputs.url_amd64 || needs.resolve.outputs.url_arm64 }}
+            RADARR_ARCH=${{ matrix.arch == 'amd64' && 'x64' || 'arm64' }}
             RADARR_SHA256=${{ matrix.arch == 'amd64' && needs.resolve.outputs.sha256_amd64 || needs.resolve.outputs.sha256_arm64 }}
             APK_REFRESH=${{ github.run_id }}
           labels: |
