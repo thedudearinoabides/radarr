@@ -32,7 +32,8 @@ bugs upstream, and problems with this image here.
 
 ## How the image is made
 
-The [build workflow](.github/workflows/build.yaml) runs on every push and pull
+The [build workflow](.github/workflows/build.yaml), which calls the shared
+[container-ci](https://github.com/thedudearinoabides/container-ci) pipeline, runs on every push and pull
 request, daily, and on demand:
 
 1. Asks the GitHub API for the latest release of `Radarr/Radarr` and reads
@@ -80,7 +81,9 @@ The signature:
 
 ```sh
 cosign verify ghcr.io/thedudearinoabides/radarr:latest \
-  --certificate-identity-regexp '^https://github.com/thedudearinoabides/radarr/\.github/workflows/build\.yaml@refs/heads/main$' \
+  --certificate-identity-regexp '^https://github\.com/thedudearinoabides/container-ci/\.github/workflows/image\.yaml@' \
+  --certificate-github-workflow-repository thedudearinoabides/radarr \
+  --certificate-github-workflow-ref refs/heads/main \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 
@@ -103,7 +106,8 @@ libraries, and the results are published so you can decide for yourself:
 
   ```sh
   cosign verify-attestation --type vuln \
-    --certificate-identity-regexp '^https://github.com/thedudearinoabides/radarr/' \
+    --certificate-identity-regexp '^https://github\.com/thedudearinoabides/container-ci/\.github/workflows/image\.yaml@' \
+    --certificate-github-workflow-repository thedudearinoabides/radarr \
     --certificate-oidc-issuer https://token.actions.githubusercontent.com \
     ghcr.io/thedudearinoabides/radarr:latest | jq -r .payload | base64 -d | jq .predicate
   ```
